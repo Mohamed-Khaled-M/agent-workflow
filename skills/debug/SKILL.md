@@ -1,0 +1,44 @@
+---
+name: debug
+description: Diagnose and fix bugs using systematic Root Cause Analysis (RCA), a failing regression test, a minimal root-cause fix, and a scoped code review.
+---
+
+# Debug (Root Cause & Regression Fix)
+
+Fix bugs by finding and eliminating the **root cause** — never patch symptoms or apply band-aid workarounds.
+
+## Strict Execution Workflow
+
+1. **Gather Evidence & Trace**
+   - Inspect the error message, stack trace, logs, or reproduction steps provided by the user.
+   - Trace the exact execution path through the codebase (including reactive state derivations, async race conditions, lifecycle hooks, or SSR/CSR boundaries where relevant).
+   - Identify the exact **Root Cause** — why the bug happens, not just where it throws.
+   - *Escalation Rule:* If fixing the root cause requires breaking a public contract, changing an API schema, or touching high-blast-radius architecture, **STOP**, state the Root Cause and options, and wait for user approval before editing code. Otherwise, proceed directly.
+
+2. **Reproduce with a Failing Regression Test**
+   - Write ONE focused test at the cleanest seam that reproduces the exact bug.
+   - Run the test via the terminal and confirm it **fails for the exact reported reason**.
+   - *(Exception: If the bug cannot be meaningfully unit/integration tested — e.g., pure CSS layout or browser-only timing — state why briefly and define a concrete manual verification step.)*
+
+3. **Apply Minimal Root-Cause Fix**
+   - Implement the smallest, cleanest fix that resolves the root cause without speculative refactoring or touching unrelated files.
+   - Re-run the regression test to confirm it passes.
+
+4. **Scoped Review & Verification**
+   - Run `/code-review` scoped strictly to the files changed by this fix.
+   - Run the project's typechecker and all related test files to guarantee zero regressions.
+
+5. **Concise Fix Report**
+   Output a short summary:
+   - **Root Cause:** 1–2 sentences explaining the exact underlying flaw
+   - **Fix:** What changed and why
+   - **Regression Test:** Test file path and verified pass status
+   - **Verification:** Typecheck and test suite results
+
+## Boundaries
+
+- **Zero Band-Aid Fixes:** Never silence errors with empty `catch` blocks, arbitrary `setTimeout` delays, `@ts-ignore`, or `as any` casts to mask the real problem.
+- **No Unrelated Edits:** Do not refactor surrounding legacy code outside the bug's blast radius.
+- **Never run `git commit` or `git push`.** Leave all git operations to the user.
+- **Clean Hypothesis Retries:** If a fix attempt fails to resolve the regression test, revert that attempt before trying a new hypothesis — never stack speculative patches.
+- **Evidence & Verification Hygiene:** Inspect only relevant stack traces or tail logs (e.g., `tail -n 50`) instead of dumping verbose output. Never report a regression test as passed without actually running it; for browser/CSS bugs, verify via browser/DevTools tools if available before falling back to manual checks.
