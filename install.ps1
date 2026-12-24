@@ -1,5 +1,5 @@
 $RepoDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$GeminiDir = Join-Path $env:USERPROFILE ".gemini"
+$GeminiDir = Join-Path $env:USERPROFILE ".gemini\config"
 $SkillsDir = Join-Path $env:USERPROFILE ".agents\skills"
 
 New-Item -ItemType Directory -Force -Path $GeminiDir, $SkillsDir | Out-Null
