@@ -18,7 +18,7 @@ If the user passed arguments, treat them as a description of what the next sessi
 
 ## Workflow
 
-1. **Gather context** — Review the full conversation: goal, decisions, blockers, open questions, and what was tried.
+1. **Gather context** — Review the full conversation: goal, decisions, blockers, open questions, and what was tried. Check the current diff when available to distinguish edits made in this session from pre-existing uncommitted work, and explicitly mark any facts not verified in this session.
 2. **Find artifacts** — Scan the workspace and chat for PRDs, plans, ADRs, issues, branches, commits, and diffs. Note paths/URLs only; do not copy their contents.
 3. **Resolve output path** — Save inside a gitignored project folder (e.g., `.agent/handoffs/` — ensure it is in `.gitignore` or `.git/info/exclude`) so the next sandboxed session can read it reliably. Fall back to the OS temp directory (`tempfile.gettempdir()`) ONLY if not inside a project workspace.
 4. **Write a lean document** — Use the template below (`handoff-YYYY-MM-DD-HHMM.md`). Keep the entire file concise (~40–50 lines max) and **omit any empty section** completely.
@@ -38,7 +38,7 @@ If the user passed arguments, treat them as a description of what the next sessi
 
 ## Current state
 
-[What is done, in progress, or blocked — conversation-only facts not already in artifacts]
+[What is done, in progress, or blocked — conversation-only facts not already in artifacts; distinguish this session's edits from pre-existing uncommitted work and mark any unverified facts]
 
 ## Key decisions
 
@@ -68,7 +68,7 @@ Invoke these at the start of the next session if relevant:
 
 ## Environment notes
 
-[Non-sensitive: branch name, dev server port, test commands, tool versions — only if needed to continue]
+[Non-sensitive: branch name, smallest verification command to confirm state (e.g., test/git command), dev server port, tool versions — only if needed to continue]
 
 ## Warnings
 
