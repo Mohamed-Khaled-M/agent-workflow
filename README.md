@@ -44,6 +44,7 @@ Instead of letting coding agents improvise across large diffs, this workflow enf
 
 | Skill | Purpose |
 | --- | --- |
+| `api-intake` | Ingests backend API docs (OpenAPI YAML or legacy HTML/MD) into `docs/api/`, diffs breaking changes, audits gaps, and drafts backend follow-up questions. |
 | `init-agents-md` | Inspects a repo and generates or audits a lean, verified project-level `AGENTS.md` without duplicating global rules. |
 | `repo-map` | Traces one feature or request flow in an unfamiliar repo using the minimal set of files (read-only). |
 | `refactor` | Behavior-preserving Clean Code & *Tidy First?* refactoring with characterization tests and frozen-contract checks. |
@@ -56,6 +57,10 @@ Instead of letting coding agents improvise across large diffs, this workflow enf
 | Skill | Purpose |
 | --- | --- |
 | `stack-vue-nuxt` | Vue 3 & Nuxt 4 SSR/hydration, reactivity, VueUse, and contract guardrails (loaded only in Vue/Nuxt repos). |
+
+### Backend ↔ Frontend API Handoff
+
+* [templates/backend-api-export-prompt.md](templates/backend-api-export-prompt.md) — Shared, model-agnostic export prompt (works identically on Claude, ChatGPT, and Gemini) so backend devs export consistent OpenAPI 3.1 YAML contracts instead of ad-hoc HTML files, feeding directly into `/api-intake` → `/core-contracts`.
 
 ---
 
