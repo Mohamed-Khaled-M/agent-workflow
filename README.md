@@ -45,6 +45,7 @@ Instead of letting coding agents improvise across large diffs, this workflow enf
 | Skill | Purpose |
 | --- | --- |
 | `repo-map` | Traces one feature or request flow in an unfamiliar repo using the minimal set of files (read-only). |
+| `refactor` | Behavior-preserving Clean Code & *Tidy First?* refactoring with characterization tests and frozen-contract checks. |
 | `debug` | Systematic Root Cause Analysis (RCA), failing regression test, and minimal root-cause fix. |
 | `handoff` | Compacts session state, decisions, and blockers into a lean handoff doc for a fresh session. |
 | `caveman` | Opt-in ultra-terse response mode to cut output noise while preserving technical accuracy. |
