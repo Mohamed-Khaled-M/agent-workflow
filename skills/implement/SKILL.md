@@ -21,7 +21,7 @@ Execute **EXACTLY ONE** ticket per run, then stop. Never chain multiple tickets 
    - If the ticket specifies `Suggested Skills/Tools` (other than `None`), load or invoke those skills, plugins, or MCP tools at the relevant step of implementation or verification.
 
 3. **Implement the Vertical Slice**
-   - Use the `/tdd` skill for all testable seams (business logic, composables, stores, utilities, API contracts).
+   - Use the `/tdd` skill for all testable seams (business logic, hooks/composables, stores, utilities, services, API contracts).
    - Implement thin UI/wiring code directly where TDD does not apply, keeping it strictly aligned with the Spec's Data Contracts and Edge Cases.
    - **Human-Reviewability & Diff Hygiene:**
      - **Boring, linear code:** Prefer explicit, readable logic over clever one-liners, nested ternaries, or speculative abstractions.
@@ -44,7 +44,7 @@ Execute **EXACTLY ONE** ticket per run, then stop. Never chain multiple tickets 
    - Output a tight completion summary:
      - **Completed:** `<Ticket ID>: <Title>`
      - **Files Touched:** `<list>`
-     - **Review Hotspots (Where to Look First):** 2-4 bullets pointing to the highest-risk lines/functions - state mutations, watchers, async flows, permission checks, or non-obvious edge cases - so a human can audit the architecture in minutes.
+     - **Review Hotspots (Where to Look First):** 2-4 bullets pointing to the highest-risk lines/functions - state mutations, reactive effects/watchers, async flows, permission checks, or non-obvious edge cases - so a human can audit the architecture in minutes.
      - **Verification:** Typecheck & test results
      - **Review Notes:** Key fixes applied (or `Clean`)
      - **Next Unblocked Ticket:** `<Next ID>` (or `All tickets complete`)

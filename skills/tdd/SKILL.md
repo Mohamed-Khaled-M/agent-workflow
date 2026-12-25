@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Implement testable seams using an autonomous, strict Red-Green Test-Driven Development loop. Use when invoked via /tdd, during /implement for testable business logic/composables/stores/utilities, or when explicitly asked for TDD (skip for trivial copy, config, or static markup edits).
+description: Implement testable seams using an autonomous, strict Red-Green Test-Driven Development loop. Use when invoked via /tdd, during /implement for testable business logic/hooks/composables/stores/utilities/services, or when explicitly asked for TDD (skip for trivial copy, config, or static markup edits).
 ---
 
 # Test-Driven Development (Strict Red-Green)
@@ -10,7 +10,7 @@ Implement the current ticket's testable behaviors using an autonomous **Red → 
 ## The Loop (Repeat Per Behavior)
 
 1. **RED - Write One Failing Test**
-   - Pick the next untested behavior from the ticket's Acceptance Criteria at the highest clean seam (composable, store, pure utility, or service).
+   - Pick the next untested behavior from the ticket's Acceptance Criteria at the highest clean seam (pure utility, service, store, hook, or composable).
    - Write ONE focused test verifying **behavior**, not internal implementation details.
    - Run that single test file via the terminal and confirm it fails **for the right reason** (assertion failure, not a syntax/import error).
 

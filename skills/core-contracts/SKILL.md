@@ -10,7 +10,7 @@ Translate the Engineering Spec's data contracts, invariants, and public boundari
 ## Strict Execution Rules
 
 - **Direct File Write Only:** Write the contract `.ts` files directly to disk without asking for permission or dumping full file contents in the chat.
-- **Contracts Only — Zero Implementation:** Write ONLY types, interfaces, public function/composable/store signatures, and boundary validation schemas. Never write runtime business logic, API fetch calls, or UI code.
+- **Contracts Only — Zero Implementation:** Write ONLY types, interfaces, public function/hook/composable/store/service signatures, and boundary validation schemas. Never write runtime business logic, API fetch calls, or UI code.
 - **Auto-Detect Validation Library:** Inspect `package.json` for an installed schema validation library (e.g., `yup`, `zod`, `valibot`).
   - **If installed:** Use it ONLY at untrusted external boundaries that require runtime validation (e.g., form inputs, external API payloads specified in the Spec). Derive TypeScript types directly from the schemas (e.g., `InferType<typeof schema>` in Yup, `z.infer<typeof schema>` in Zod) to maintain a single source of truth. Keep internal domain models, state machines, and signatures as pure TypeScript types.
   - **If none installed:** Write pure TypeScript types only. **Never install new packages.**
@@ -25,10 +25,10 @@ Translate the Engineering Spec's data contracts, invariants, and public boundari
   - Prioritize clarity and readability over cleverness.
   - Avoid deeply nested conditional types, recursive mapped types, or speculative Generics not actively required by the Spec.
   - Prefer flat, self-documenting `type` and `interface` definitions tailored strictly to the feature's actual needs.
-- **Frontend & DTO Contract Discipline (Vue/Nuxt when applicable):**
-  - Model function/composable/store signatures as pure `type` or `interface` contracts only — never create `.d.ts` ambient files or runtime `throw new Error()` stubs.
+- **Boundary & State Contract Discipline:**
+  - Model function, hook/composable, store, and service signatures as pure `type` or `interface` contracts only — never create `.d.ts` ambient files or runtime `throw new Error()` stubs.
   - Keep API Request/Response DTOs strictly separated from UI Form State, and never store derived values in state contracts.
-  - Apply `readonly` / `ReadonlyArray` to immutable DTOs, configs, and read-only outputs — NEVER to mutable form input states (e.g., bound to `v-model`).
+  - Apply `readonly` / `ReadonlyArray` to immutable DTOs, configs, and read-only outputs — NEVER to mutable form input states bound to UI controls.
   - Avoid lazy optional fields (`?`) for conditionally required/forbidden properties; model them with Discriminated Unions (using `never` if needed).
 
 ## Workflow
@@ -42,7 +42,7 @@ Translate the Engineering Spec's data contracts, invariants, and public boundari
    - If the Spec leaves a critical type shape genuinely ambiguous, do NOT guess silently — add a brief `// TODO(contract): <question>` comment and flag it in the final summary.
 
 3. **Compiler Verification**
-   - Run the project's typecheck script from `package.json` (preferring `nuxt typecheck` over raw `tsc` in Nuxt projects) to confirm all new contracts compile cleanly with zero errors. Fix errors in the new contract files only — never modify unrelated files.
+   - Run the project's typecheck script from `package.json` (preferring the framework's typecheck command when configured, e.g., `nuxt typecheck`, `next typegen`, or `tsc --noEmit`) to confirm all new contracts compile cleanly with zero errors. Fix errors in the new contract files only — never modify unrelated files.
 
 4. **Concise Summary Output**
    Output ONLY a tight summary in chat:

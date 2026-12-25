@@ -19,7 +19,7 @@ Perform a holistic final audit of the entire completed feature before the user c
    - **Leftover Artifacts:** Stray `console.log`, debug comments, unused imports/exports/types, dead code, or temporary files.
    - **Secrets & Safety Check:** Hardcoded API keys/tokens/credentials, accidentally staged `.env` files, or leftover temporary debug/feature flags.
    - **Spec Alignment:** Verify no `Explicit Non-Goals` leaked in and all core `Data Contracts` stay consistent across modules.
-   - **Integration Boundaries:** Check for hidden reactivity leaks, SSR/CSR mismatches, or loose types where slices connect.
+   - **Integration Boundaries:** Check for hidden lifecycle/reactivity leaks, SSR/CSR mismatches, or loose types where slices connect.
    - Apply only safe, localized cleanup fixes directly. If a major architectural refactor is needed, **DO NOT apply it silently** - flag it to the user.
 
 3. **Full Verification Gate**

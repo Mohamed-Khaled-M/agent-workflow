@@ -48,16 +48,21 @@ Instead of letting coding agents improvise across large diffs, this workflow enf
 | `handoff` | Compacts session state, decisions, and blockers into a lean handoff doc for a fresh session. |
 | `caveman` | Opt-in ultra-terse response mode to cut output noise while preserving technical accuracy. |
 
+### Stack Guardrail Skills (Auto-Loaded On Demand)
+
+| Skill | Purpose |
+| --- | --- |
+| `stack-vue-nuxt` | Vue 3 & Nuxt 4 SSR/hydration, reactivity, VueUse, and contract guardrails (loaded only in Vue/Nuxt repos). |
+
 ---
 
-## Global Rules (`GEMINI.md`)
+## Global Rules (`GEMINI.md`) & Project Layering
 
-`GEMINI.md` defines always-on engineering and agent-safety guardrails:
+The workflow separates universal rules from framework and repo specifics so it stays conflict-free across JS/TS stacks:
 
-* **Core Principles:** Pragmatic Programmer, Clean Code, and *Tidy First?* (separating structural tidying from behavioral changes).
-* **Type-First & Architecture:** Strict TypeScript with zero type cheats, framework-agnostic domain logic, and behavior-driven testing.
-* **Framework Guardrails:** Tailored to **Vue 3, Nuxt 4, VueUse, and Vitest** (customizable if you use a different stack).
-* **Agent Safety:** Primary-source verification, draft-locally before external git/deploy actions, and an explicit untrusted-data boundary against prompt injection.
+* **Global Core (`GEMINI.md`):** Always-on engineering principles (*Tidy First?*, strict TypeScript with zero type cheats, framework-agnostic domain logic, universal runtime/SSR/cleanup guardrails, and agent-safety boundaries).
+* **Stack Skills (`skills/stack-*`):** Framework-specific guardrails loaded via progressive disclosure only when working in a matching stack (e.g., `stack-vue-nuxt` for Vue/Nuxt — zero token cost or conflict in React, Next.js, or Node projects).
+* **Project Rules (`AGENTS.md`):** Optional repo-level rules file in each project for team-specific architecture and conventions (takes precedence over generic defaults).
 
 ---
 
