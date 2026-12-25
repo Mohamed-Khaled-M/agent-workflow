@@ -44,6 +44,7 @@ Instead of letting coding agents improvise across large diffs, this workflow enf
 
 | Skill | Purpose |
 | --- | --- |
+| `init-agents-md` | Inspects a repo and generates or audits a lean, verified project-level `AGENTS.md` without duplicating global rules. |
 | `repo-map` | Traces one feature or request flow in an unfamiliar repo using the minimal set of files (read-only). |
 | `refactor` | Behavior-preserving Clean Code & *Tidy First?* refactoring with characterization tests and frozen-contract checks. |
 | `debug` | Systematic Root Cause Analysis (RCA), failing regression test, and minimal root-cause fix. |
