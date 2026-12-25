@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: Synthesize the current conversation and codebase context into a formal Engineering Spec and immediately write it to docs/spec/ without asking for confirmation or printing it in chat.
+description: Synthesize the current conversation and codebase context into a formal Engineering Spec and immediately write it to docs/spec/ without asking for confirmation or printing it in chat. Use ONLY when the user invokes /to-spec or explicitly asks to formalize a plan into an engineering spec.
 ---
 
 # To Engineering Spec
@@ -20,7 +20,7 @@ Synthesize the agreed-upon plan from the current conversation and codebase conte
 3. **Write Directly to `docs/spec/`** — Generate the spec using the template below and save it to disk immediately:
    - Create `docs/spec/` if it does not exist.
    - Name the file `<kebab-case-feature-name>.md` (e.g., `docs/spec/organization-onboarding.md`).
-   - Never overwrite an existing file; if it exists, append a version suffix (e.g., `-v2.md`).
+   - If the file already exists: if it is an active draft with no completed (`DONE`) tickets built on it yet, ask whether to update it in place or save a new version (e.g., `-v2.md`); if completed tickets already reference it, save a new version (`-v2.md`) instead of overwriting.
    - Do not publish to any external issue tracker.
 4. **Final Chat Reply** — Once the file is saved, reply with ONLY this single line:
    `Saved: docs/spec/<filename>.md`

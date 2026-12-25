@@ -1,6 +1,6 @@
 ---
 name: pr-ready
-description: Run a holistic cross-ticket audit, full verification gate (typecheck, lint, tests, build), and generate a clean PR description after all feature tickets are complete.
+description: Run a holistic cross-ticket audit, full verification gate (typecheck, lint, tests, build), and generate a clean PR description after all feature tickets are complete. Use ONLY when the user invokes /pr-ready or explicitly asks to verify PR readiness.
 ---
 
 # PR Ready (Final Feature Gate)
@@ -10,13 +10,14 @@ Perform a holistic final audit of the entire completed feature before the user c
 ## Strict Execution Workflow
 
 1. **Ticket & Scope Check**
-   - If a `docs/tickets/<feature>.md` file exists for this branch, verify that every ticket is marked `DONE`. If any ticket is still `TODO`, `IN_PROGRESS`, or `BLOCKED`, flag it immediately and ask whether to proceed or stop.
-   - Check `git status` and inspect the **entire feature diff** against the base branch (e.g., `git diff main` or `develop` - capturing both committed and uncommitted changes, plus untracked files).
+   - If a `docs/tickets/<feature>*.md` file exists for this branch (use the latest active version if versioned), verify that every ticket is marked `DONE`. If any ticket is still `TODO`, `IN_PROGRESS`, or `BLOCKED`, flag it immediately and ask whether to proceed or stop.
+   - Detect the repository's default base branch (e.g., via `git symbolic-ref refs/remotes/origin/HEAD`, falling back to `main` or `develop`, or asking if ambiguous), check `git status`, and inspect the **entire feature diff** against that base branch (capturing committed changes, uncommitted changes, and untracked files).
 
 2. **Cross-Ticket Holistic Audit**
    Scan the full diff specifically for issues that isolated per-ticket reviews miss:
    - **Cross-Ticket Duplication:** Similar helpers, types, or logic written independently across different tickets → consolidate cleanly.
    - **Leftover Artifacts:** Stray `console.log`, debug comments, unused imports/exports/types, dead code, or temporary files.
+   - **Secrets & Safety Check:** Hardcoded API keys/tokens/credentials, accidentally staged `.env` files, or leftover temporary debug/feature flags.
    - **Spec Alignment:** Verify no `Explicit Non-Goals` leaked in and all core `Data Contracts` stay consistent across modules.
    - **Integration Boundaries:** Check for hidden reactivity leaks, SSR/CSR mismatches, or loose types where slices connect.
    - Apply only safe, localized cleanup fixes directly. If a major architectural refactor is needed, **DO NOT apply it silently** - flag it to the user.

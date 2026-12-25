@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Implement testable seams using an autonomous, strict Red-Green Test-Driven Development loop.
+description: Implement testable seams using an autonomous, strict Red-Green Test-Driven Development loop. Use when invoked via /tdd, during /implement for testable business logic/composables/stores/utilities, or when explicitly asked for TDD (skip for trivial copy, config, or static markup edits).
 ---
 
 # Test-Driven Development (Strict Red-Green)
@@ -25,6 +25,6 @@ Implement the current ticket's testable behaviors using an autonomous **Red → 
 
 - **Never write production logic before its failing test.**
 - **One test at a time:** Never dump an entire speculative test suite upfront.
-- **No mid-loop refactoring:** Keep this cycle fast and strictly Red → Green. Structural cleanup and architectural auditing belong to the `/code-review` step once all ticket tests are green.
+- **No mid-loop refactoring:** Keep this cycle fast and strictly Red → Green. Structural cleanup and architectural auditing belong to the `/diff-review` step once all ticket tests are green.
 - **Boundary Discipline**: Cover typical inputs, empty/null inputs, and exact boundary values (e.g., for "at least 50", test 49, 50, and 51) — not just happy paths.
 - **No Unrun Pass Claims**: Never report a test as passed unless you actually executed it in the terminal; label any unrun test explicitly as `proposed`.

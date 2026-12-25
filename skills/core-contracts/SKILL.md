@@ -1,6 +1,6 @@
 ---
 name: core-contracts
-description: Generate clean, strict, idiomatic TypeScript core contracts (and boundary validation schemas if a validation library is installed) from an Engineering Spec before ticket breakdown or implementation.
+description: Generate clean, strict, idiomatic TypeScript core contracts (and boundary validation schemas if a validation library is installed) from an Engineering Spec before ticket breakdown or implementation. Use ONLY when the user invokes /core-contracts or explicitly asks to generate contract files.
 ---
 
 # Core Contracts (Type-First Foundation)
@@ -25,10 +25,10 @@ Translate the Engineering Spec's data contracts, invariants, and public boundari
   - Prioritize clarity and readability over cleverness.
   - Avoid deeply nested conditional types, recursive mapped types, or speculative Generics not actively required by the Spec.
   - Prefer flat, self-documenting `type` and `interface` definitions tailored strictly to the feature's actual needs.
-- **Vue 3 / Nuxt 4 Contract Discipline:**
+- **Frontend & DTO Contract Discipline (Vue/Nuxt when applicable):**
   - Model function/composable/store signatures as pure `type` or `interface` contracts only — never create `.d.ts` ambient files or runtime `throw new Error()` stubs.
   - Keep API Request/Response DTOs strictly separated from UI Form State, and never store derived values in state contracts.
-  - Apply `readonly` / `ReadonlyArray` to immutable DTOs, configs, and read-only outputs — NEVER to mutable form input states bound to `v-model`.
+  - Apply `readonly` / `ReadonlyArray` to immutable DTOs, configs, and read-only outputs — NEVER to mutable form input states (e.g., bound to `v-model`).
   - Avoid lazy optional fields (`?`) for conditionally required/forbidden properties; model them with Discriminated Unions (using `never` if needed).
 
 ## Workflow

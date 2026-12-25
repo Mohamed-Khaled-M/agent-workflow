@@ -1,13 +1,12 @@
 ---
 name: handoff
-description: Compact the current conversation into a handoff document for another agent to pick up. Use when the user invokes /handoff, asks for a session handoff, or wants to pass context to a fresh agent.
+description: Compact the current conversation into a lean handoff document for a fresh agent session. Use ONLY when the user invokes /handoff, asks for a session handoff, or wants to pass context to a fresh agent.
 argument-hint: 'What will the next session be used for?'
-disable-model-invocation: true
 ---
 
 # Handoff
 
-Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS - not the current workspace.
+Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save it inside a gitignored project handoff directory (e.g., `.agent/handoffs/`), falling back to the OS temporary directory only when outside a project workspace.
 
 Include a "suggested skills" section in the document, which suggests skills that the agent should invoke.
 
@@ -81,8 +80,8 @@ Invoke these at the start of the next session if relevant:
 Pick skills the **next** agent should load, not every skill used in this session:
 
 - Match skills to the **Next session focus** and **Next steps**.
-- Prefer project skills (`.cursor/skills/`, `.agents/skills/`) and known installed skills over generic advice.
-- Name skills exactly as in their `name` frontmatter (e.g. `babysit`, `create-rule`, `gitlab-ci-author`).
+- Prefer project/global skills (`.agents/skills/`, `~/.gemini/config/skills/`) and known installed skills over generic advice.
+- Name skills exactly as in their `name` frontmatter (e.g. `implement`, `core-contracts`, `pr-ready`, `debug`).
 - If no skill fits, omit the row — do not invent skill names.
 
 ## Redaction

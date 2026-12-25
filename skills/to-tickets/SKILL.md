@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: Break an Engineering Spec or plan into ordered tracer-bullet tickets (vertical slices) with explicit IDs, statuses, and dependencies, and save them to docs/tickets/<feature>.md.
+description: Break an Engineering Spec or plan into ordered tracer-bullet tickets (vertical slices) with explicit IDs, statuses, and dependencies, and save them to docs/tickets/<feature>.md. Use ONLY when the user invokes /to-tickets or explicitly asks to break a spec or plan into tickets.
 ---
 
 # To Tickets
@@ -14,6 +14,7 @@ Break an Engineering Spec or agreed plan into a set of **tickets** — tracer-bu
 Read the relevant Engineering Spec from `docs/spec/` — or work from the current conversation if no spec file exists yet.
 
 - If core contract files already exist on disk for this feature, reference them directly in tickets instead of creating a separate "setup types" ticket.
+- If any unresolved `// TODO(contract)` markers remain in the feature's contract files, surface them to the user and resolve them before finalizing the breakdown.
 
 ### 2. Gap-Only Codebase Check
 
@@ -38,7 +39,7 @@ Assign sequential IDs (`T-01`, `T-02`, ...) and explicit **blocking edges** usin
 2. Migrate: update call sites in batches, each batch its own ticket blocked by the expand.
 3. Contract: delete the old form once no caller remains.
 
-- **Targeted Skill/Plugin/MCP Matching**: Inspect ONLY the active skills, configured plugins, and connected MCP tools already visible in your current agent context (plus any project-local skill folders) — never scan outside the workspace, and skip unconfigured plugins (e.g., `Setup required`). Suggest all specialized skills, plugins, or MCP tools that add concrete, non-overlapping value to this specific ticket (e.g., framework/library skills like `/nuxt`, `/nitro`, `/pinia`, `/vitest`, security/quality plugins like `sonarqube`/`securecoder`, or `Chrome DevTools` for UI checks). Never stack redundant/overlapping skills (pick the single most relevant one), and exclude default cycle or meta/admin skills (e.g., `/tdd`, `/code-review`, `/implement`, `/pr-ready`, `/grill`, `/to-spec`, `/to-tickets`, `/find-skills`, `/swarm*`). If no specialized tool is needed, set to `None`.
+- **Targeted Skill/Plugin/MCP Matching**: Inspect ONLY the active skills, configured plugins, and connected MCP tools already visible in your current agent context (plus any project-local skill folders) — never scan outside the workspace, and skip unconfigured plugins (e.g., `Setup required`). Suggest all specialized skills, plugins, or MCP tools that add concrete, non-overlapping value to this specific ticket (e.g., framework/library skills like `/nuxt`, `/nitro`, `/pinia`, `/vitest`, security/quality plugins like `sonarqube`/`securecoder`, or `Chrome DevTools` for UI checks). Never stack redundant/overlapping skills (pick the single most relevant one), and exclude default cycle or meta/admin skills (e.g., `/tdd`, `/diff-review`, `/implement`, `/pr-ready`, `/grill`, `/to-spec`, `/to-tickets`, `/find-skills`, `/swarm*`). If no specialized tool is needed, set to `None`.
 
 ### 4. Quick Breakdown Check
 
@@ -56,7 +57,7 @@ Once approved, immediately save the file without asking again:
 
 - Create `docs/tickets/` if it does not exist.
 - Name the file `<kebab-case-feature-name>.md` matching the spec filename (e.g., `docs/tickets/organization-onboarding.md`).
-- Never overwrite an existing file; append `-v2.md` if it already exists.
+- If the file already exists and has no `DONE` tickets yet, ask whether to update it in place or save a new version (`-v2.md`); if any ticket is already `DONE`, append `-v2.md` instead of overwriting.
 - Write tickets in dependency order (blockers first) using the exact template below.
 - After saving, reply ONLY with `Saved: docs/tickets/<filename>.md`.
 

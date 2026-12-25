@@ -1,6 +1,6 @@
 ---
 name: grill
-description: Stress-test a plan or design before building. Use when the user wants to grill a plan, surface hidden edge cases, or use any 'grill' trigger phrases.
+description: Stress-test a plan or design before building. Use when the user invokes /grill, asks to stress-test a plan, or wants to surface hidden edge cases and architectural trade-offs.
 ---
 
 # Grill
@@ -37,5 +37,5 @@ Format every question exactly like this (support shorthand replies like `1A, 2C`
 
 ## Boundaries
 
-- **No code generation or file edits** until I explicitly confirm the final Implementation Spec.
+- **No code generation or file edits** until I explicitly confirm the final Decision Log (and proceed to `/to-spec` or implementation).
 - Recommendations are advisory; once challenged and confirmed, user decisions are authoritative.

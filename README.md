@@ -13,15 +13,14 @@ Instead of letting coding agents improvise across large diffs, this workflow enf
                                                                 │
                                                         ┌───────┴───────┐
                                                         ▼               ▼
-                                                      /tdd        /code-review
-
+                                                      /tdd        /diff-review
 ```
 
 1. **Stress-test (`/grill`)** — Surface one-way-door decisions, architectural trade-offs, and pre-mortem failure modes before writing a line of code.
 2. **Formalize (`/to-spec`)** — Synthesize settled decisions into an engineering spec under `docs/spec/` with explicit invariants, edge cases, and non-goals.
 3. **Lock Contracts (`/core-contracts`)** — Write strict TypeScript types, discriminated unions, and boundary schemas on disk and verify with the typechecker before implementation.
 4. **Slice Work (`/to-tickets`)** — Break the spec into ordered, single-session vertical slices (`docs/tickets/`) with dependencies and targeted skill/tool suggestions.
-5. **Execute One Slice (`/implement`)** — Implement **exactly one** ticket per session using `/tdd` and session-scoped `/code-review`, enforcing reviewable diffs and stopping cleanly on spec drift (`BLOCKED`).
+5. **Execute One Slice (`/implement`)** — Implement **exactly one** ticket per session using `/tdd` and session-scoped `/diff-review`, enforcing reviewable diffs and stopping cleanly on spec drift (`BLOCKED`).
 6. **Final Gate (`/pr-ready`)** — Run a cross-ticket holistic audit, full verification gate (typecheck, lint, tests, build), and generate a clean PR description.
 
 ---
@@ -38,7 +37,7 @@ Instead of letting coding agents improvise across large diffs, this workflow enf
 | `to-tickets` | Breaks a spec into dependency-ordered vertical slices (`docs/tickets/<feature>.md`). |
 | `implement` | Executes one ticket per session with TDD, diff hygiene, review hotspots, and a hard stop. |
 | `tdd` | Autonomous Red → Green loop with strict boundary-value testing and zero unrun pass claims. |
-| `code-review` | Diff-scoped architectural audit with pragmatic fixes and a simplicity bias. |
+| `diff-review` | Diff-scoped architectural audit with pragmatic fixes and a simplicity bias (named to avoid collisions with external PR-review CLIs like CodeRabbit). |
 | `pr-ready` | Cross-ticket audit, full verification gate, and ready-to-copy PR description. |
 
 ### Utility & Session Skills
@@ -57,7 +56,7 @@ Instead of letting coding agents improvise across large diffs, this workflow enf
 
 * **Core Principles:** Pragmatic Programmer, Clean Code, and *Tidy First?* (separating structural tidying from behavioral changes).
 * **Type-First & Architecture:** Strict TypeScript with zero type cheats, framework-agnostic domain logic, and behavior-driven testing.
-* **Framework Guardrails:** Tailored to **Vue 3, Nuxt 4, Pinia, and Vitest** (customizable if you use a different stack).
+* **Framework Guardrails:** Tailored to **Vue 3, Nuxt 4, VueUse, and Vitest** (customizable if you use a different stack).
 * **Agent Safety:** Primary-source verification, draft-locally before external git/deploy actions, and an explicit untrusted-data boundary against prompt injection.
 
 ---
@@ -82,25 +81,23 @@ npx skills add Mohamed-Khaled-M/agent-workflow --skill grill
 Use this if you want to manage both the skills and `GEMINI.md` from a local clone synced with GitHub.
 
 > [!WARNING]
-> Both install scripts replace your existing `GEMINI.md` and any matching skill folders with symlinks pointing to this repo. Back up your current `GEMINI.md` before running them.
+> Both install scripts replace your existing `GEMINI.md` and any matching skill folders with symlinks pointing to this repo (and remove conflicting copies in `~/.gemini/config/skills/` so they cannot shadow the linked skills). Back up your current `GEMINI.md` before running them.
 
 **Linux / macOS / Ubuntu WSL**
 
 ```bash
-git clone [https://github.com/Mohamed-Khaled-M/agent-workflow.git](https://github.com/Mohamed-Khaled-M/agent-workflow.git) ~/agent-workflow
+git clone https://github.com/Mohamed-Khaled-M/agent-workflow.git ~/agent-workflow
 cd ~/agent-workflow
 chmod +x install.sh
 ./install.sh
-
 ```
 
-**Windows (PowerShell — Run as Administrator or with Developer Mode enabled)**
+**Windows (PowerShell — uses symlinks with Admin/Developer Mode, or Junctions + HardLink automatically without Admin)**
 
 ```powershell
-git clone [https://github.com/Mohamed-Khaled-M/agent-workflow.git](https://github.com/Mohamed-Khaled-M/agent-workflow.git) "$env:USERPROFILE\agent-workflow"
+git clone https://github.com/Mohamed-Khaled-M/agent-workflow.git "$env:USERPROFILE\agent-workflow"
 cd "$env:USERPROFILE\agent-workflow"
 powershell -ExecutionPolicy Bypass -File .\install.ps1
-
 ```
 
 ---
@@ -110,6 +107,4 @@ powershell -ExecutionPolicy Bypass -File .\install.ps1
 Because the repo is symlinked into your agent directories, edits made in either environment appear immediately in `git status`:
 
 1. Commit and push changes from the environment where you edited: `git add . && git commit -m "update: ..." && git push`
-2. Pull from your other environment: `git pull` (re-run the install script only when adding a brand-new skill folder).
-
-```
+2. Pull from your other environment: `git pull` (re-run the install script when adding or renaming a skill folder).

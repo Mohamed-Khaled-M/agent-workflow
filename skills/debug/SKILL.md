@@ -1,6 +1,6 @@
 ---
 name: debug
-description: Diagnose and fix bugs using systematic Root Cause Analysis (RCA), a failing regression test, a minimal root-cause fix, and a scoped code review.
+description: Diagnose and fix bugs using systematic Root Cause Analysis (RCA), a failing regression test, a minimal root-cause fix, and a scoped diff review. Use when the user invokes /debug or asks to investigate and fix a bug.
 ---
 
 # Debug (Root Cause & Regression Fix)
@@ -25,7 +25,7 @@ Fix bugs by finding and eliminating the **root cause** — never patch symptoms 
    - Re-run the regression test to confirm it passes.
 
 4. **Scoped Review & Verification**
-   - Run `/code-review` scoped strictly to the files changed by this fix.
+   - Run `/diff-review` scoped strictly to the files changed by this fix.
    - Run the project's typechecker and all related test files to guarantee zero regressions.
 
 5. **Concise Fix Report**
@@ -41,4 +41,4 @@ Fix bugs by finding and eliminating the **root cause** — never patch symptoms 
 - **No Unrelated Edits:** Do not refactor surrounding legacy code outside the bug's blast radius.
 - **Never run `git commit` or `git push`.** Leave all git operations to the user.
 - **Clean Hypothesis Retries:** If a fix attempt fails to resolve the regression test, revert that attempt before trying a new hypothesis — never stack speculative patches.
-- **Evidence & Verification Hygiene:** Inspect only relevant stack traces or tail logs (e.g., `tail -n 50`) instead of dumping verbose output. Never report a regression test as passed without actually running it; for browser/CSS bugs, verify via browser/DevTools tools if available before falling back to manual checks.
+- **Evidence & Verification Hygiene:** Inspect only relevant stack traces or the last ~50 lines of logs (e.g., `Select-Object -Last 50` in PowerShell or `tail -n 50` on Unix) instead of dumping verbose output. Never report a regression test as passed without actually running it; for browser/CSS bugs, verify via browser/DevTools tools if available before falling back to manual checks.

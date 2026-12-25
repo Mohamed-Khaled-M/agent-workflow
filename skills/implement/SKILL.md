@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Implement exactly ONE ticket from a tickets file using TDD and session-scoped code review, enforce human-reviewable diffs, handle spec drift by blocking cleanly, update status to DONE, and stop immediately.
+description: Implement exactly ONE ticket from a docs/tickets/ file using TDD and session-scoped diff review, enforce human-reviewable diffs, handle spec drift by blocking cleanly, update status to DONE, and stop immediately. Use ONLY when the user invokes /implement or explicitly asks to implement a ticket.
 ---
 
 # Implement (Single-Ticket Execution)
@@ -29,15 +29,15 @@ Execute **EXACTLY ONE** ticket per run, then stop. Never chain multiple tickets 
      - **Small, intent-revealing units:** Extract complex boolean conditions into named variables and keep business-logic functions focused (~30 lines max where practical).
      - **Zero drive-by edits:** Do not reformat, reorder imports, or refactor untouched code outside this ticket's exact scope. Keep the diff minimal and noise-free.
      - **Comments explain "why", never "what":** Only add brief comments for non-obvious business rules, invariants, or edge-case workarounds.
-   - Run typechecking and targeted single test files regularly as you build.
+   - Run typechecking and targeted single test files regularly as you build. If existing tests already fail on untouched code before your edits, stop and report the broken baseline rather than fixing unrelated failures.
    - **Spec Drift Stop Rule:** If you hit a contradiction between the Spec/Ticket and actual codebase/API reality (e.g., mismatched backend contract, framework constraint, missing dependency), **DO NOT hack around it silently**. Immediately change the ticket status to `BLOCKED`, document the exact conflict in a short note under the ticket, report it to the user, and **STOP**.
 
 4. **Verify & Session-Scoped Review**
    - Run the project's typechecker and all relevant tests to confirm everything passes.
-   - Invoke the `/code-review` skill scoped **strictly to the files and hunks modified during THIS ticket run** - explicitly ignore any pre-existing uncommitted changes from earlier tickets in the working tree.
+   - Invoke the `/diff-review` skill scoped **strictly to the files and hunks modified during THIS ticket run** - explicitly ignore any pre-existing uncommitted changes from earlier tickets in the working tree.
    - Apply pragmatic must-fix refactors and re-run typecheck + tests to guarantee everything remains green.
    - If this ticket modifies visible UI and browser/screenshot tools are available, inspect the rendered result across desktop and mobile viewports before closing the ticket.
-   - When running typecheck or tests, inspect only summary lines or failing traces (e.g., `tail -n 50`) - never flood context with verbose passing output.
+   - When running typecheck or tests, inspect only summary lines or failing traces (e.g., the last ~50 lines via `Select-Object -Last 50` in PowerShell or `tail -n 50` on Unix) - never flood context with verbose passing output.
 
 5. **Close Ticket & HARD STOP**
    - In `docs/tickets/<feature>.md`, check off `[x]` every verified Acceptance Criterion and change the ticket's status from `IN_PROGRESS` to `DONE`.
